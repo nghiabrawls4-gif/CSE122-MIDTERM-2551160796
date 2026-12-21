@@ -3,7 +3,7 @@ const cartCountEl = document.getElementById("cart-count");
 const catalogEl = document.getElementById("catalog");
 const btnAddToCartEl = document.querySelectorAll(".btn-add-cart");
 const btnRemoveFromCartEl = document.getElementById("btn-clear-cart");
-const cartTotalEl = document.getElementById("card-total");
+const cartTotalEl = document.getElementById("cart-total");
 const cartBodyEl = document.getElementById("cart-body");
 const checkoutFormEl = document.getElementById("checkout-form");
 const orderMessageEl = document.getElementById("order-message");
@@ -15,7 +15,7 @@ function formMoney(value){
 function renderCart(){
 cartCountEl.textContent=cart.reduce((sum,item)=>sum+item.qty,0);
 const total = cart.reduce((sum, item)=>sum + item.price * item.qty, 0);
-  totalEl.textContent= formMoney(total);
+  cartTotalEl.textContent= formMoney(total);
 if(cart.length===0){
     cartBodyEl.innerHTML = '<tr><td colspan="5">Giỏ trống</td></tr>';
     cartTotalEl.textContent = "0 đ";
@@ -23,8 +23,8 @@ if(cart.length===0){
 }let html="";
 for(let i=0;i<cart.length;i++){
 let item= cart[i];
-html+="<tr><td>"+item.name+"</td>"+"<td>"+formatMoney(item.price)+"</td>";
-html+='<td><button type="button" class="btn btn-sm btn-outline-secondary btn-qty-dec" data-id="'+item.id+'">-</button> '+item.qty+' <button type="button" class="btn btn-sm btn-outline-secondary btn-qty-inc" data-id="'+item.id+'">+</button></td><td>'+formatMoney(item.price*item.qty)+'</td><td><button type="button" class="btn btn-sm btn-outline-danger btn-remove" data-id="'+item.id+'">Xóa</button></td></tr>';
+html+="<tr><td>"+item.name+"</td>"+"<td>"+formMoney(item.price)+"</td>";
+html+='<td><button type="button" class="btn btn-sm btn-outline-secondary btn-qty-dec" data-id="'+item.id+'">-</button> '+item.qty+' <button type="button" class="btn btn-sm btn-outline-secondary btn-qty-inc" data-id="'+item.id+'">+</button></td><td>'+formMoney(item.price*item.qty)+'</td><td><button type="button" class="btn btn-sm btn-outline-danger btn-remove" data-id="'+item.id+'">Xóa</button></td></tr>';
 }
 cartBodyEl.innerHTML = html;
 }
@@ -42,7 +42,7 @@ else cart.push({id,name,price,qty:1});
 renderCart();
 });
 });
-cartBody.addEventListener("click",(e)=>{
+cartBodyEl.addEventListener("click",(e)=>{
   const inc=e.target.closest(".btn-qty-inc");
   const dec = e.target.closest(".btn-qty-dec");
   const rem=e.target.closest(".btn-remove");
@@ -90,9 +90,9 @@ if(!phoneRegex.test(phone)){ ep.textContent="SĐT 10 số bắt đầu 0."; ok=f
 if(!emailRegex.test(email)){ee.textContent="Email sai định dạng.";ok=false;}
 
 if(ok){
-msg.style.color="#15803d";
-msg.textContent="Đặt tour thành công!";
-form.reset();cart=[];renderCart();
+orderMessageEl.style.color="#15803d";
+orderMessageEl.textContent="Đặt tour thành công!";
+checkoutFormEl.reset();cart=[];renderCart();
 }
 });
 
