@@ -3,17 +3,19 @@ const cartCountEl = document.getElementById("cart-count");
 const catalogEl = document.getElementById("catalog");
 const btnAddToCartEl = document.querySelectorAll(".btn-add-cart");
 const btnRemoveFromCartEl = document.getElementById("btn-clear-cart");
-const cartTotalEl = document.getElementById("total-price");
+const cartTotalEl = document.getElementById("card-total");
 const cartBodyEl = document.getElementById("cart-body");
 const checkoutFormEl = document.getElementById("checkout-form");
 const orderMessageEl = document.getElementById("order-message");
+const phoneRegex = /^0\d{9}$/;
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function formMoney(value){
-    return Number(value).toLocaleString("vi-VN"),+"đ"
+    return Number(value).toLocaleString("vi-VN") +"đ"
 }
 function renderCart(){
 cartCountEl.textContent=cart.reduce((sum,item)=>sum+item.qty,0);
 const total = cart.reduce((sum, item)=>sum + item.price * item.qty, 0);
-  totalEl.textContent= formatMoney(total);
+  totalEl.textContent= formMoney(total);
 if(cart.length===0){
     cartBodyEl.innerHTML = '<tr><td colspan="5">Giỏ trống</td></tr>';
     cartTotalEl.textContent = "0 đ";
@@ -24,7 +26,7 @@ let item= cart[i];
 html+="<tr><td>"+item.name+"</td>"+"<td>"+formatMoney(item.price)+"</td>";
 html+='<td><button type="button" class="btn btn-sm btn-outline-secondary btn-qty-dec" data-id="'+item.id+'">-</button> '+item.qty+' <button type="button" class="btn btn-sm btn-outline-secondary btn-qty-inc" data-id="'+item.id+'">+</button></td><td>'+formatMoney(item.price*item.qty)+'</td><td><button type="button" class="btn btn-sm btn-outline-danger btn-remove" data-id="'+item.id+'">Xóa</button></td></tr>';
 }
-cartBody.innerHTML = html;
+cartBodyEl.innerHTML = html;
 }
 
 document.querySelectorAll(".btn-add-cart").forEach((btn)=>{
@@ -62,11 +64,11 @@ cartBody.addEventListener("click",(e)=>{
   }
 });
 
-clearBtn.addEventListener("click",()=>{
+btnRemoveFromCartEl.addEventListener("click",()=>{
 cart=[];renderCart();
 });
 
-form.addEventListener("submit",(e)=>{
+checkoutFormEl.addEventListener("submit",(e)=>{
 e.preventDefault();
 const name=document.getElementById("customer-name").value.trim();
 const phone = document.getElementById("customer-phone").value.trim();
@@ -75,10 +77,10 @@ const en=document.getElementById("error-name");
 const ep= document.getElementById("error-phone");
 const ee =document.getElementById("error-email");
 
-en.textContent="";ep.textContent="";ee.textContent="";msg.textContent="";
+en.textContent="";ep.textContent="";ee.textContent="";orderMessageEl.textContent="";
 
 if(cart.length===0){
-msg.style.color="#b91c1c";msg.textContent="Giỏ đặt tour đang trống!";
+orderMessageEl.style.color="#b91c1c";orderMessageEl.textContent="Giỏ đặt tour đang trống!";
 return;
 }
 
