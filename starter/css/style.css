@@ -1,13 +1,14 @@
 /* Bài thi CSE122: viết CSS tại đây. */
 :root{
-    --primary-dark: #0d6efd;
-    --accent: #ffc107;
+    --primary-dark: #194ab4f3;
+    --accent: #b83903;
+    --radius: 0.25rem;
 }
-.hero-banner{
-    background-image: url(./images/banner.jpg);
-    background-size: cover;
-    background-position: center;
-    height: 400px;
+.hero-banner-image{
+    display: block;
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
 }
 .product-img{
     width: 100%;
@@ -20,6 +21,18 @@
 .product-card{
     border: 1px solid #dee2e6;
     transition: border-color 0.3s ease;
+    border-radius: var(--radius);
 }
-.product-card:hover {
-    border-color: var(--accent);}
+.product-card:hover{
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(78, 72, 72, 0.201);
+}
+.btn-warning{
+    background-color: var(--accent);
+    border-color: var(--accent);
+    border-radius: var(--radius);
+}
+footer{
+    background-color: var(--primary-dark);
+}
