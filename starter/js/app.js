@@ -40,5 +40,60 @@ else cart.push({id,name,price,qty:1});
 renderCart();
 });
 });
+cartBody.addEventListener("click",(e)=>{
+  const inc=e.target.closest(".btn-qty-inc");
+  const dec = e.target.closest(".btn-qty-dec");
+  const rem=e.target.closest(".btn-remove");
+
+  if(inc){
+    const found=cart.find((item)=>item.id===inc.dataset.id);
+    if(found) found.qty+=1;
+    renderCart();
+  }else if(dec){
+  const found = cart.find((item)=>item.id===dec.dataset.id);
+  if(found){
+  if(found.qty>1)found.qty-=1;
+  else cart=cart.filter((item)=>item.id!==found.id);
+  renderCart();
+  }
+  } else if(rem){
+    cart=cart.filter((item)=>item.id !== rem.dataset.id);
+    renderCart();
+  }
+});
+
+clearBtn.addEventListener("click",()=>{
+cart=[];renderCart();
+});
+
+form.addEventListener("submit",(e)=>{
+e.preventDefault();
+const name=document.getElementById("customer-name").value.trim();
+const phone = document.getElementById("customer-phone").value.trim();
+const email=document.getElementById("customer-email").value.trim();
+const en=document.getElementById("error-name");
+const ep= document.getElementById("error-phone");
+const ee =document.getElementById("error-email");
+
+en.textContent="";ep.textContent="";ee.textContent="";msg.textContent="";
+
+if(cart.length===0){
+msg.style.color="#b91c1c";msg.textContent="Giỏ đặt tour đang trống!";
+return;
+}
+
+let ok=true;
+if(name.length<2){en.textContent="Tên >= 2 ký tự."; ok=false;}
+if(!phoneRegex.test(phone)){ ep.textContent="SĐT 10 số bắt đầu 0."; ok=false; }
+if(!emailRegex.test(email)){ee.textContent="Email sai định dạng.";ok=false;}
+
+if(ok){
+msg.style.color="#15803d";
+msg.textContent="Đặt tour thành công!";
+form.reset();cart=[];renderCart();
+}
+});
+
+renderCart();
 
 
