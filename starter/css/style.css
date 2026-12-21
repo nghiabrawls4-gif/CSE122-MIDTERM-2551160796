@@ -1,38 +1,60 @@
 /* Bài thi CSE122: viết CSS tại đây. */
-:root{
-    --primary-dark: #194ab4f3;
-    --accent: #b83903;
-    --radius: 0.25rem;
+:root {
+  --primary-dark: #194ab4f3;
+  --accent: #b83903;
+  --radius: 5px;
+  --white: #ffffff;
 }
-.hero-banner-image{
-    display: block;
-    width: 100%;
-    height: 600px;
-    object-fit: cover;
+.hero-banner-image {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
 }
-.product-img{
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
+.product-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
 }
-.text-warning-dark{
-    color: var(--accent);
+.text-warning-dark {
+  color: var(--accent);
 }
-.product-card{
-    border: 1px solid #dee2e6;
-    transition: border-color 0.3s ease;
-    border-radius: var(--radius);
+.product-card {
+  border: 1px solid #dee2e6;
+  transition: border-color 0.3s ease;
+  border-radius: var(--radius);
 }
-.product-card:hover{
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    transform: translateY(-5px);
-    box-shadow: 0 4px 8px rgba(78, 72, 72, 0.201);
+.product-card:hover {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(78, 72, 72, 0.201);
 }
-.btn-warning{
-    background-color: var(--accent);
-    border-color: var(--accent);
-    border-radius: var(--radius);
+.btn-warning {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  border-radius: var(--radius);
+  height: 40px;
+  color: var(--white);
 }
-footer{
-    background-color: var(--primary-dark);
+footer {
+  background-color: var(--primary-dark);
+}
+.custom-link:hover {
+  color: #c6671f !important;
+  transform: translateY(-3px);
+}
+.custom-link {
+  position: relative;
+  color: #000000 !important;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+.bg-main {
+  background-color: var(--accent) !important;
+}
+.heading {
+  color: var(--primary-dark);
 }
